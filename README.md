@@ -168,11 +168,11 @@ def assign_zone_names_dynamically(kmeans_model):
 Once anonymous coordinate data points are dynamically classified into departments (`Electronics`, `Groceries`, `Home`, `Beauty`), the `kpi_engine.py` joins raw telemetry with Point-of-Sale (POS) sales transaction logs to calculate critical physical retail KPIs:
 
 ### 1. Person-Level Dwell Time
-Averaging raw coordinate frequencies directly introduces device ping frequency bias (e.g. if one sensor pings twice as fast as another). To ensure absolute accuracy, dwell times are calculated **individually per customer ID** before computing store-wide zone averages:
+Averaging raw coordinate frequencies directly introduces device ping frequency bias (e.g. if one sensor pings twice as fast as another). To ensure absolute accuracy, dwell times are calculated **individually per customer ID** by summing the durations of their individual continuous visit sessions in each department:
 
-$$\text{Dwell\_Time}_{\text{person}} = t_{\text{max}} - t_{\text{min}}$$
+$$\text{Dwell Time}_{\text{person}} = \sum_{j} (t_{\text{session}_j,\text{max}} - t_{\text{session}_j,\text{min}})$$
 
-$$\text{Avg\_Dwell\_Time}_{\text{zone}} = \frac{1}{N} \sum_{i=1}^{N} \text{Dwell\_Time}_{\text{person}_i}$$
+$$\text{Avg Dwell Time}_{\text{zone}} = \frac{1}{N} \sum_{i=1}^{N} \text{Dwell Time}_{\text{person}_i}$$
 
 ### 2. Purchase Conversion Rate
 The platform fuses spatial counts with actual transactions in that department to determine layout and shelf engagement effectiveness:
